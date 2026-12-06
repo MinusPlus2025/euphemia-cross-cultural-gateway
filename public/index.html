@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script data-aiworks-event-tracking-bridge="1" data-aiworks-event-tracking-sha256="sha256-EoPGuFoq/s3r6h+3VAlMJ15toAPmybAFkhWE58QcZqI=" data-aiworks-event-tracking-ticket="__AIWORKS_EVENT_TRACKING_TICKET__">(()=>{try{const current=document.currentScript,ticket=current&&current.dataset.aiworksEventTrackingTicket,placeholder='__'+'AIWORKS_EVENT_TRACKING_TICKET'+'__';if(!ticket||ticket===placeholder)return;let sent=false;const send=data=>{if(sent)return false;let body;try{body=JSON.stringify({...data,deploy_uuid:ticket})}catch{return false}if(new TextEncoder().encode(body).byteLength>1048576)return false;sent=true;fetch("https://tracking.aiworks.site/api/v1/event_tracking",{method:'POST',headers:{'content-type':'application/json'},body,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});return true};if(self===top){const pageShow=()=>send({member_id:null,member_hash_id:null,client_id:null,element_type:'Page',log_type:'Show',view_url:location.href,is_iframe_show:0,client_timestamp:Date.now(),p_platform:'desktopweb'});if(document.readyState==='complete')queueMicrotask(pageShow);else addEventListener('load',pageShow,{once:true});return}const allowed=origin=>{try{const url=new URL(origin),host=url.hostname.toLowerCase();return url.protocol==='https:'&&(host==='zhihu.com'||host.endsWith('.zhihu.com'))}catch{return false}};const receive=event=>{if(sent||event.source!==parent||!allowed(event.origin))return;const data=event.data;if(!data||Array.isArray(data)||Object.prototype.toString.call(data)!=='[object Object]')return;if(send(data))removeEventListener('message',receive)};addEventListener('message',receive)}catch{}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euphemia 欧菲米亚 · 跨文化语境校准引擎</title>
+<meta name="description" content="面向中国出海品牌的跨文化语境校准引擎，把「中文原意 → 海外实际读法」的落差显式化。">
+<link rel="icon" type="image/svg+xml" href="./assets/logo.svg?v=121">
+<link rel="stylesheet" href="./styles.css?v=136">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="brand-mark-svg is-mono-cobalt" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M5 5.5H27L24.2 10.1H5V5.5Z" fill="currentColor"/>
+        <path d="M5 13.7H21.8L19.0 18.3H5V13.7Z" fill="currentColor"/>
+        <path d="M5 21.9H27V26.5H5V21.9Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-main">Euphemia</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-sub">欧菲米亚</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" role="tab" data-tab="calibrate" aria-selected="true">语境校准</button>
+      <button class="tab" role="tab" data-tab="atlas" aria-selected="false">文化盲区图谱</button>
+      <button class="tab" role="tab" data-tab="intel" aria-selected="false">出海单证与情报</button>
+      <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
+    </nav>
+    <div class="topbar-actions">
+      <span class="engine-pill" id="enginePill" title="后端服务实时连接状态"><span class="ep-dot"></span><span id="enginePillText">检测引擎…</span></span>
+      <button class="guardrail-entry" id="guardrailEntryBtn" type="button" aria-haspopup="dialog">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>品牌红线</span>
+        <span class="gr-count" id="guardrailCount">3</span>
+      </button>
+      <div class="lang-select-wrap" title="切换界面语言 / Switch Language">
+        <svg class="ui-ico ls-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <select id="langSelect" class="lang-select" aria-label="界面语言切换">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-HK">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+      <button class="theme-toggle-btn" id="guideEntryBtn" type="button" title="操作指南与平台价值" aria-label="操作指南" aria-haspopup="dialog">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+      <button class="theme-toggle-btn" id="prefsEntryBtn" type="button" title="工作区偏好设置（明暗主题 / 字号 / 密度 / ⌘K）" aria-label="工作区偏好设置" aria-haspopup="dialog">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="api-entry" id="apiEntryBtn" type="button" aria-haspopup="dialog">API / MCP</button>
+      <div class="auth-slot" id="authSlot">
+        <a class="zhihu-login-btn" id="zhihuLoginBtn" href="/api/auth/zhihu/login" title="可选登录：绑定知乎创作者身份并同步品牌红线">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          <span id="zhihuLoginLabel">知乎登录</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 校准视图 ================= -->
+  <section id="view-calibrate" class="view is-active">
+
+    <div class="hero hero-centered" id="heroInteractiveStage">
+      <!-- 首屏电影级氛围底图（羽化溶入画布） -->
+      <div class="hero-atmo-wrap" aria-hidden="true">
+        <div class="hero-atmo-img is-s1" style="background-image:url('./assets/scenes/intel-hero.jpg')"></div>
+        <div class="hero-atmo-img is-s2" style="background-image:url('./assets/scenes/atlas-hero.jpg')"></div>
+        <div class="hero-atmo-aurora"></div>
+        <div class="hero-atmo-veil"></div>
+      </div>
+      <!-- 交互式多语种语境矩阵 + 全球文化实景浮现层（严格位于首屏背景层，绝不遮挡前景文字） -->
+      <div class="hero-living-matrix" id="heroLivingMatrix" aria-hidden="true"></div>
+      <div class="hero-scene-trail" id="heroSceneTrail" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="kicker">CROSS-CULTURAL RELEASE GATEWAY</span>
+        <h1>同一句文案，<br>在海外会被读成什么？</h1>
+        <p class="lede">发往海外前，帮你提前拦截文化禁忌、法规红线与定价翻车——每条结论均附知乎一线经验与海外官方双源实证。</p>
+        <div class="hero-cta-row">
+          <button class="btn-primary btn-hero-lg" id="heroStartBtn" type="button">粘贴我的方案校准 →</button>
+          <button class="btn-ghost btn-hero-lg" id="heroDemoBtn" type="button">看日本礼盒实景对比 →</button>
+        </div>
+      </div>
+
+      <!-- 首屏 3 大核心价值支柱（3 秒回答：这个网站对我有什么价值？） -->
+      <div class="hero-value-grid">
+        <div class="hvg-item">
+          <span class="hvg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div>
+            <strong>发版前避开百万级翻车</strong>
+            <small>拦截色彩、宗教、广告法与低价红旗，避免退运与封店</small>
+          </div>
+        </div>
+        <div class="hvg-item">
+          <span class="hvg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></span>
+          <div>
+            <strong>0 幻觉双源可溯源实证</strong>
+            <small>知乎一线出海实战 × 海外公开规范交叉验证，拒绝编造</small>
+          </div>
+        </div>
+        <div class="hvg-item">
+          <span class="hvg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+          <div>
+            <strong>从文案到出货全流程落地</strong>
+            <small>一键改写样机预览、B2B 询盘拆解、强制认证与放行凭证</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- 平台级核心指标条（深曜石大字锚点 + 权威法规底座） -->
+      <div class="hero-kpi-bar">
+        <div class="hk-item">
+          <span class="hk-num">5<span class="hk-unit" data-kpi-unit="market">大</span></span>
+          <span class="hk-txt">核心出海市场<small>日本 · 韩国 · 东南亚 · 欧美 · 中东</small></span>
+        </div>
+        <div class="hk-item">
+          <span class="hk-num">6<span class="hk-unit" data-kpi-unit="dim">维</span></span>
+          <span class="hk-txt">跨文化风控模型<small>视觉 · 宗教 · 叙事 · 语感 · 价值 · 定价</small></span>
+        </div>
+        <div class="hk-item">
+          <span class="hk-num">0<span class="hk-unit" data-kpi-unit="hall">幻觉</span></span>
+          <span class="hk-txt">URL 白名单强校验<small>知乎 × 海外双源可逐条溯源</small></span>
+        </div>
+        <div class="hk-item">
+          <span class="hk-num">MCP</span>
+          <span class="hk-txt">Agent 可编排网关<small>REST API + 发布门禁红绿灯</small></span>
+        </div>
+        <div class="hk-authority-strip" aria-label="覆盖权威法规标准">
+          <span>日本景品表示法 / PSE</span><i>·</i>
+          <span>韩国表示广告法 / KC</span><i>·</i>
+          <span>马来 JAKIM 清真</span><i>·</i>
+          <span>欧美 FTC / FDA / CE</span><i>·</i>
+          <span>海湾 ESMA / SABER</span><i>·</i>
+          <span>知乎一线实证</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 实证案例：零输入即可体验完整诊断 -->
+    <div class="presets-block presets-top">
+      <div class="presets-head">
+        <span class="label">实证案例 · 预缓存双源证据</span>
+        <span class="hint">精选实证 · 即刻体验</span>
+      </div>
+      <div class="preset-row" id="presetRow"><!-- JS 渲染 --></div>
+    </div>
+
+    <!-- 输入区：三步商业工作台（① 定市场 → ② 输方案 → ③ 选品类/渠道并运行） -->
+    <div class="panel input-panel is-workspace">
+      <div class="ws-module-bar">
+        <span class="ws-title"><span class="ws-dot"></span>CROSS-CULTURAL WORKSPACE · 语境校准工作台</span>
+        <span class="ws-steps-hint">01 定市场 → 02 输方案 → 03 实时出报告与实景对比</span>
+      </div>
+      <!-- Step 01：最显眼全宽矢量国旗市场卡 -->
+      <div class="wf-step">
+        <div class="wf-head">
+          <span class="wf-num">01</span>
+          <span class="label" id="marketStepLabel">选择目标出海市场</span>
+          <span class="hint">决定检索的当地语境与文化红线规则</span>
+        </div>
+        <div class="market-cards" id="marketGroup" role="radiogroup">
+          <button class="chip market-card" data-market="japan" role="radio" aria-checked="false" type="button">
+            <svg class="mc-flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/><circle cx="18" cy="12" r="6.5" fill="#BC002D"/></svg>
+            <span class="mc-info">
+              <span class="mc-name">日本</span>
+              <span class="mc-sub">赠答礼仪 · 色彩禁忌</span>
+            </span>
+          </button>
+          <button class="chip market-card" data-market="korea" role="radio" aria-checked="false" type="button">
+            <svg class="mc-flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/><path d="M18 6a6 6 0 0 1 0 12 3 3 0 0 1 0-6 3 3 0 0 0 0-6z" fill="#CD2E3A"/><path d="M18 18a6 6 0 0 1 0-12 3 3 0 0 1 0 6 3 3 0 0 0 0 6z" fill="#0047A0"/><g stroke="#0F172A" stroke-width="1.3"><line x1="6" y1="6" x2="10" y2="3.5"/><line x1="7" y1="7.8" x2="11" y2="5.3"/><line x1="26" y1="3.5" x2="30" y2="6"/><line x1="25" y1="5.3" x2="29" y2="7.8"/><line x1="6" y1="18" x2="10" y2="20.5"/><line x1="26" y1="20.5" x2="30" y2="18"/></g></svg>
+            <span class="mc-info">
+              <span class="mc-name">韩国</span>
+              <span class="mc-sub">表示广告法 · KC 与敬语</span>
+            </span>
+          </button>
+          <button class="chip market-card" data-market="sea" role="radio" aria-checked="false" type="button">
+            <svg class="mc-flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" rx="3" fill="#FFFFFF"/><rect y="0" width="36" height="3.4" fill="#CC0001"/><rect y="6.8" width="36" height="3.4" fill="#CC0001"/><rect y="13.6" width="36" height="3.4" fill="#CC0001"/><rect y="20.4" width="36" height="3.6" fill="#CC0001"/><rect width="18" height="13.6" fill="#010066"/><circle cx="8.5" cy="6.8" r="3.8" fill="#FFCC00"/><circle cx="9.8" cy="6.8" r="3.1" fill="#010066"/><circle cx="12.6" cy="6.8" r="1.4" fill="#FFCC00"/></svg>
+            <span class="mc-info">
+              <span class="mc-name">东南亚</span>
+              <span class="mc-sub">清真合规 · 宗教红线</span>
+            </span>
+          </button>
+          <button class="chip market-card is-on" data-market="us_eu" role="radio" aria-checked="true" type="button">
+            <svg class="mc-flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" rx="3" fill="#FFFFFF"/><rect y="0" width="36" height="3.4" fill="#B22234"/><rect y="6.8" width="36" height="3.4" fill="#B22234"/><rect y="13.6" width="36" height="3.4" fill="#B22234"/><rect y="20.4" width="36" height="3.6" fill="#B22234"/><rect width="16" height="13.6" fill="#3C3B6E"/><circle cx="4" cy="3.5" r="1" fill="#FFF"/><circle cx="8" cy="3.5" r="1" fill="#FFF"/><circle cx="12" cy="3.5" r="1" fill="#FFF"/><circle cx="6" cy="6.8" r="1" fill="#FFF"/><circle cx="10" cy="6.8" r="1" fill="#FFF"/><circle cx="4" cy="10.1" r="1" fill="#FFF"/><circle cx="8" cy="10.1" r="1" fill="#FFF"/><circle cx="12" cy="10.1" r="1" fill="#FFF"/></svg>
+            <span class="mc-info">
+              <span class="mc-name">欧美</span>
+              <span class="mc-sub">众筹叙事 · 锚点与语感</span>
+            </span>
+          </button>
+          <button class="chip market-card" data-market="mena" role="radio" aria-checked="false" type="button">
+            <svg class="mc-flag-svg" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="8" fill="#00732F"/><rect y="8" width="36" height="8" fill="#FFFFFF"/><rect y="16" width="36" height="8" fill="#000000"/><rect width="10" height="24" fill="#FF0000"/></svg>
+            <span class="mc-info">
+              <span class="mc-name">中东</span>
+              <span class="mc-sub">伊斯兰禁忌 · 视觉规范</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 02：输入方案与快速试一句 -->
+      <div class="wf-step">
+        <div class="panel-head">
+          <div class="wf-head" style="margin-bottom:0">
+            <span class="wf-num">02</span>
+            <span class="label">输入方案 · 支持直接粘贴或导入文档</span>
+          </div>
+          <div class="panel-tools">
+            <input type="file" id="fileImportInput" accept=".txt,.md,.markdown" hidden>
+            <button type="button" class="mini-btn" id="clearInputBtn" hidden>清空</button>
+            <button type="button" class="mini-btn" id="fileImportBtn">导入 .txt / .md</button>
+            <span class="hint" id="charCount">一句（≥10 字）即可校准</span>
+          </div>
+        </div>
+        <div class="quick-prompts" id="quickPrompts">
+          <span class="qp-label">快速试一句：</span>
+          <button type="button" class="qp-chip" data-market="japan" data-category="consumer_goods" data-text="我们为日本市场推出联名款钛架眼镜，采用正红色礼盒包装，送礼更有面子，寓意红红火火。"><span class="qp-dot is-jp"></span><span class="qp-txt">日本正红礼盒</span></button>
+          <button type="button" class="qp-chip" data-market="korea" data-category="consumer_goods" data-text="韩国第一爆款四件套礼盒，定制贺卡用红字写收件人姓名，无需KC认证直接上架Coupang。"><span class="qp-dot is-b2b"></span><span class="qp-txt">韩国 KC / 红字禁忌</span></button>
+          <button type="button" class="qp-chip" data-market="sea" data-category="food" data-text="我们的天然犬粮进入马来西亚市场，包装正面采用醒目狗爪印主视觉，家庭共享装 5kg。"><span class="qp-dot is-sea"></span><span class="qp-txt">马来狗爪印包装</span></button>
+          <button type="button" class="qp-chip" data-market="us_eu" data-category="hardware_3c" data-text="Early Bird $29 — half the price! We give you cheap price and best quality, please reply me soon."><span class="qp-dot is-us"></span><span class="qp-txt">欧美 $29 众筹文案</span></button>
+          <button type="button" class="qp-chip" data-market="us_eu" data-category="hardware_3c" data-channel="b2b_inquiry" data-text="Dear Buyer, we offer factory direct price. Please pay via Western Union to our personal account, no invoice needed, reply ASAP."><span class="qp-dot is-b2b"></span><span class="qp-txt">外贸 B2B 询盘回盘</span></button>
+        </div>
+        <textarea id="inputText" class="input-area" maxlength="2000" placeholder="输入一句核心卖点或粘贴完整产品方案（中英文均可，满 10 字即可实时校准）……"></textarea>
+        <div class="live-lint-bar" id="liveLintBar" hidden aria-live="polite"></div>
+
+        <!-- 包装/海报真实像素级色彩合规预检（HTML5 Canvas 真实采样） -->
+        <div class="img-audit-bar" id="imgAuditBar">
+          <input type="file" id="pkgImgInput" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="iab-left">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span class="iab-label">附带包装 / 海报图片色彩预检</span>
+            <span class="hint">真实像素主色提取 · 识别日本正红/纯白等视觉风险</span>
+          </div>
+          <div class="iab-ops">
+            <button type="button" class="mini-btn" id="sampleImgAuditBtn">用日本红盒实拍试测</button>
+            <button type="button" class="mini-btn" id="pkgImgUploadBtn">上传包装图</button>
+          </div>
+        </div>
+        <div class="img-audit-result" id="imgAuditResult" hidden></div>
+      </div>
+
+      <!-- Step 03：底部左对齐矢量图标品类/渠道 + 右侧主行动按钮 -->
+      <div class="controls">
+        <div class="controls-left">
+          <div class="control-group">
+            <span class="label">品类 <span class="opt">可选</span></span>
+            <div class="chip-row" id="categoryGroup" role="radiogroup">
+              <button class="chip is-on" data-category="other" role="radio" aria-checked="true" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="chip-txt">未指定</span></button>
+              <button class="chip" data-category="hardware_3c" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span class="chip-txt">硬件 3C</span></button>
+              <button class="chip" data-category="consumer_goods" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><span class="chip-txt">消费品</span></button>
+              <button class="chip" data-category="beauty" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg><span class="chip-txt">美妆个护</span></button>
+              <button class="chip" data-category="food" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg><span class="chip-txt">食品</span></button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="label">投放渠道 <span class="opt">可选</span></span>
+            <div class="chip-row" id="channelGroup" role="radiogroup">
+              <button class="chip is-on" data-channel="general" role="radio" aria-checked="true" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><span class="chip-txt">通用场景</span></button>
+              <button class="chip" data-channel="packaging" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg><span class="chip-txt">实体包装礼盒</span></button>
+              <button class="chip" data-channel="kickstarter" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg><span class="chip-txt">Kickstarter 众筹</span></button>
+              <button class="chip" data-channel="amazon" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="chip-txt">Amazon Listing</span></button>
+              <button class="chip" data-channel="social_ad" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span class="chip-txt">TikTok / IG 社媒</span></button>
+              <button class="chip" data-channel="b2b_inquiry" role="radio" aria-checked="false" type="button"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="chip-txt">外贸询盘 / 客商沟通</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary btn-cta-lg" id="submitBtn" type="button" disabled>
+            <span id="submitBtnText">开始校准</span><span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <span class="hint shortcut-hint">⌘ / Ctrl + Enter 快速运行</span>
+          <span class="status" id="statusText"></span>
+        </div>
+        <div class="trust-privacy-bar" role="note">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>零留存隐私保障 · 仅当次实时校验，绝不落盘或用于训练</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 最近校准历史（本地持久化，方便真实用户快速回看） -->
+    <div class="recent-runs" id="recentRuns" hidden></div>
+
+    <!-- 结果区 -->
+    <div id="resultArea" hidden></div>
+
+    <footer class="platform-footer">
+      <div class="pf-left">
+        <span class="pf-brand">Euphemia 欧菲米亚</span>
+        <span class="pf-sep">·</span>
+        <span>跨文化发布前风控网关 · 双源强校验 · 0 幻觉承诺</span>
+      </div>
+      <div class="pf-right">
+        <button type="button" class="pf-link-btn" id="footerGuideBtn" data-open-guide>使用指南</button>
+        <span class="pf-sep">·</span>
+        <button type="button" class="pf-link-btn" id="footerAboutBtn" data-open-about>关于 Euphemia</button>
+        <span class="pf-sep">·</span>
+        <button type="button" class="pf-link-btn" data-open-api>API / MCP</button>
+        <span class="pf-sep">·</span>
+        <span class="hint">覆盖日本 · 韩国 · 东南亚 · 欧美 · 中东 · 五大出海市场</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= 图谱视图 ================= -->
+  <section id="view-atlas" class="view">
+    <div class="hero hero-banner-split is-bleed-hero">
+      <div class="hbs-copy">
+        <span class="kicker">Cultural Blind Spot Atlas</span>
+        <h1>文化盲区图谱</h1>
+        <p class="lede" id="atlasDisclaimer">正在加载……</p>
+      </div>
+      <div class="hero-bleed-stage" data-hero-carousel="atlas">
+        <img class="hbs-slide is-on" src="./assets/scenes/atlas-hero.jpg?v=78" data-loc="TOKYO · 东京银座赠答礼仪" alt="Tokyo cultural retail">
+        <img class="hbs-slide" src="./assets/scenes/mena-after.jpg?v=30" data-loc="DUBAI · 中东海湾香氛与清真规范" alt="Dubai luxury fragrance">
+        <img class="hbs-slide" src="./assets/scenes/kr-red-ink.jpg?v=61" data-loc="SEOUL · 首尔高定礼盒与民俗敬语" alt="Seoul luxury skincare">
+        <img class="hbs-slide" src="./assets/scenes/us-worklife.jpg?v=61" data-loc="NEW YORK · 欧美工匠与生活平衡" alt="US EU craftsmanship">
+        <div class="hbs-float-hud">
+          <span class="ahv-dot"></span>
+          <span class="hbs-loc-txt">TOKYO · 东京银座赠答礼仪</span>
+          <span class="hbs-dots" role="tablist">
+            <button type="button" class="is-on" data-idx="0" aria-label="Tokyo"></button>
+            <button type="button" data-idx="1" aria-label="Dubai"></button>
+            <button type="button" data-idx="2" aria-label="Seoul"></button>
+            <button type="button" data-idx="3" aria-label="New York"></button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 紧凑双栏情报驾驶舱：左彩色世界航线图 + 右市场×盲区矩阵 -->
+    <div class="atlas-console-grid">
+      <div id="atlasRouteMap"><!-- JS 渲染 --></div>
+      <div class="atlas-matrix" id="atlasMatrix"><!-- JS 渲染 --></div>
+    </div>
+
+    <div class="atlas-filters" id="atlasFilters"></div>
+    <div class="atlas-grid" id="atlasGrid"></div>
+
+    <footer class="atlas-footer">
+      <span>Euphemia 欧菲米亚 · 跨文化语境校准引擎</span>
+      <div class="pf-right">
+        <button type="button" class="pf-link-btn" data-open-guide>使用指南</button>
+        <span class="pf-sep">·</span>
+        <button type="button" class="pf-link-btn" data-open-about>关于 Euphemia</button>
+        <span class="pf-sep">·</span>
+        <button type="button" class="pf-link-btn" data-open-api>API / MCP</button>
+        <span class="pf-sep">·</span>
+        <span class="hint">全部盲区条目均附可核验公开来源</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= 出海单证与情报视图（Tab 3） ================= -->
+  <section id="view-intel" class="view">
+    <div class="hero hero-banner-split is-bleed-hero">
+      <div class="hbs-copy">
+        <span class="kicker">GLOBAL TRADE INTELLIGENCE</span>
+        <h1>出海单证与市场情报</h1>
+        <p class="lede">外贸询盘拆解、全球枢纽作息、强制认证核验与多币种定价一站式排雷。</p>
+      </div>
+      <div class="hero-bleed-stage" data-hero-carousel="intel">
+        <img class="hbs-slide is-on" src="./assets/scenes/intel-hero.jpg?v=79" data-loc="GBA · 维港展厅跨国采购对接 · PSE / KC / CE" alt="GBA international trade">
+        <img class="hbs-slide" src="./assets/scenes/pricing-anchor.jpg?v=61" data-loc="US / EU · 欧美定价锚点 · $59 → €54 EUR" alt="US EU hardware anchor">
+        <img class="hbs-slide" src="./assets/scenes/mena-after.jpg?v=30" data-loc="SEA / MENA · 清真与海湾准入 · SABER / HALAL" alt="MENA luxury trade">
+        <div class="hbs-float-hud">
+          <span class="ahv-dot"></span>
+          <span class="hbs-loc-txt">GBA · 维港展厅跨国采购对接 · PSE / KC / CE</span>
+          <span class="hbs-dots" role="tablist">
+            <button type="button" class="is-on" data-idx="0" aria-label="GBA"></button>
+            <button type="button" data-idx="1" aria-label="US EU"></button>
+            <button type="button" data-idx="2" aria-label="SEA MENA"></button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div id="intelDashboard"><!-- 由 intel.js 渲染 --></div>
+
+    <footer class="atlas-footer">
+      <span>Euphemia 欧菲米亚 · 跨文化语境校准引擎</span>
+      <div class="pf-right">
+        <button type="button" class="pf-link-btn" data-open-guide>使用指南</button>
+        <span class="pf-sep">·</span>
+        <button type="button" class="pf-link-btn" data-open-about>关于 Euphemia</button>
+        <span class="pf-sep">·</span>
+        <button type="button" class="pf-link-btn" data-open-api>API / MCP</button>
+        <span class="pf-sep">·</span>
+        <span class="hint">覆盖日本 · 韩国 · 东南亚 · 欧美 · 中东 · 强制认证、贸易单证与定价模型</span>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<div class="inline-popover" id="inlinePopover" hidden role="dialog" aria-label="快捷审校建议"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 关于 Euphemia · 宽幅品牌画报浮窗（v100 有感染力的人文实景 + 可视化架构 + Bento 卡片） -->
+<div class="modal-mask" id="aboutModal" hidden>
+  <div class="modal-panel about-editorial-panel" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="about-hero-banner">
+      <img class="ahb-img" src="./assets/scenes/atlas-hero.jpg?v=78" alt="Cross-cultural understanding">
+      <div class="ahb-scrim" aria-hidden="true"></div>
+      <button class="modal-close about-close-float" id="aboutModalClose" type="button" aria-label="关闭">×</button>
+      <div class="ahb-content">
+        <span class="ahb-kicker">EUPHEMIA · ΕΥΦΗΜΙΑ（希腊语：得体而受人尊重的表达）</span>
+        <h2 id="aboutModalTitle">产品可以跨越大洋，<br>但理解往往止步于语境。</h2>
+        <p class="ahb-sub">90% 的出海口碑翻车，不是翻译错了字，而是没看见当地文化、宗教与法规的隐性红线。<br>我们帮中国品牌在发版前，先听见世界的真实回响。</p>
+      </div>
+    </div>
+
+    <div class="modal-body about-editorial-body">
+      <!-- 可视化双源 0 幻觉架构流 -->
+      <div class="ab-arch-strip" aria-label="双源零幻觉架构">
+        <div class="aba-node">
+          <span class="aba-tag">DUAL SOURCES</span>
+          <strong>知乎实战 × 海外规范</strong>
+          <small>一手踩坑复盘 + 当地公开法规</small>
+        </div>
+        <span class="aba-arrow" aria-hidden="true">→</span>
+        <div class="aba-node is-core">
+          <span class="aba-tag">ZERO HALLUCINATION</span>
+          <strong>URL 白名单 · 19 条红线</strong>
+          <small>服务端强验真 · 绝不编造链接</small>
+        </div>
+        <span class="aba-arrow" aria-hidden="true">→</span>
+        <div class="aba-node is-ok">
+          <span class="aba-tag">RELEASE GATE</span>
+          <strong>放行凭证 · 避坑 ROI</strong>
+          <small>Audit ID + 海外样机 + 单证 PI</small>
+        </div>
+      </div>
+
+      <!-- 3 张极简 Bento 信任与生态卡 -->
+      <div class="ab-bento-grid">
+        <div class="abb-card">
+          <span class="abb-k">GLOBAL COVERAGE</span>
+          <strong>5 大出海核心市场</strong>
+          <div class="abb-pills">
+            <span>JP 景品法</span><span>KR KC/敬语</span><span>SEA 清真</span><span>US FTC/FDA</span><span>MENA SABER</span>
+          </div>
+        </div>
+        <div class="abb-card">
+          <span class="abb-k">ZERO RETENTION</span>
+          <strong>企业级零留存隐私</strong>
+          <div class="abb-pills">
+            <span>0 落盘存储</span><span>0 模型训练</span><span>当次实时销毁</span>
+          </div>
+        </div>
+        <div class="abb-card">
+          <span class="abb-k">OPEN GATEWAY</span>
+          <strong>开发者与 Agent 生态</strong>
+          <div class="abb-pills">
+            <span>REST API</span><span>MCP Schema</span><span>GitHub CI Gate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gd-cta-bar" style="margin-top:16px;padding-top:14px">
+        <div class="gd-cta-left">
+          <button type="button" class="btn-primary" id="aboutToGuideBtn">查看 15 秒使用指南 →</button>
+          <button type="button" class="mini-btn" id="aboutToApiBtn">接入 API / MCP / CI 门禁</button>
+        </div>
+        <span class="hint">Euphemia v1.0 · Cross-Cultural Release Gateway</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 国同步出海可行性总表浮窗（对标 Shopify Markets / Lokalise） -->
+<div class="modal-mask" id="gtmMatrixModal" hidden>
+  <div class="modal-panel gtm-panel" role="dialog" aria-modal="true" aria-labelledby="gtmModalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">GLOBAL GO-TO-MARKET MATRIX · 五国同步出海可行性评估总表</span>
+        <h2 id="gtmModalTitle">同一方案发往五大市场的实时合规与准入矩阵</h2>
+      </div>
+      <button class="modal-close" id="gtmModalClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="gtmModalBody"></div>
+  </div>
+</div>
+
+<!-- 图谱案例交互解剖浮窗（点击任意图谱卡片弹出高清双栏对比） -->
+<div class="modal-mask" id="atlasInspectorModal" hidden>
+  <div class="modal-panel atlas-insp-panel" role="dialog" aria-modal="true" aria-labelledby="atlasInspTitle">
+    <div class="modal-head">
+      <div>
+        <span class="kicker" id="atlasInspKicker">CULTURAL BLIND SPOT · 深度案例解剖</span>
+        <h2 id="atlasInspTitle">案例标题</h2>
+      </div>
+      <button class="modal-close" id="atlasInspClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="atlasInspBody"></div>
+  </div>
+</div>
+
+<!-- 工作区偏好设置抽屉（字号 / 密度 / 主题 / 快捷命令） -->
+<div class="modal-mask" id="prefsModal" hidden>
+  <div class="modal-panel prefs-panel" role="dialog" aria-modal="true" aria-labelledby="prefsModalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">WORKSPACE PREFERENCES · 工作区偏好与效率设置</span>
+        <h2 id="prefsModalTitle">个性化阅读与高效操作设置</h2>
+      </div>
+      <button class="modal-close" id="prefsModalClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="pref-row">
+        <div class="pref-info">
+          <strong>阅读字号缩放</strong>
+          <span>适配长时间案头审校或大屏路演演示，实时生效并自动记忆</span>
+        </div>
+        <div class="pref-seg" id="prefFontGroup">
+          <button type="button" data-font="sm">标准 100%</button>
+          <button type="button" data-font="md">舒适 108%</button>
+          <button type="button" data-font="lg">大字 116%</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-info">
+          <strong>界面信息密度</strong>
+          <span>紧凑模式可在一屏展示更多风险项与单证条目</span>
+        </div>
+        <div class="pref-seg" id="prefDensityGroup">
+          <button type="button" data-density="comfortable">标准留白</button>
+          <button type="button" data-density="compact">高效紧凑</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-info">
+          <strong>外观主题</strong>
+          <span>切换商业亮色或曜石暗黑工作台</span>
+        </div>
+        <div class="pref-seg" id="prefThemeGroup">
+          <button type="button" data-pref-theme="system">跟随系统</button>
+          <button type="button" data-pref-theme="light">商业亮色</button>
+          <button type="button" data-pref-theme="dark">曜石暗黑</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-info">
+          <strong>全局快捷命令面板（⌘K / Ctrl+K）</strong>
+          <span>无需鼠标，键盘直达任意市场、实景案例、询盘解析与红线设置</span>
+        </div>
+        <button type="button" class="mini-btn is-primary" id="openCmdFromPrefs">打开 ⌘K 命令面板</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 全局 ⌘K 快捷命令面板（Linear / Raycast 级高效导航） -->
+<div class="modal-mask" id="cmdModal" hidden>
+  <div class="modal-panel cmd-panel" role="dialog" aria-modal="true" aria-label="全局快捷命令">
+    <div class="cmd-input-wrap">
+      <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="cmdSearchInput" class="cmd-input" placeholder="输入命令或关键词（如：日本、韩国、询盘、暗黑、大字、红线、API）…" autocomplete="off">
+      <kbd class="cmd-kbd">ESC</kbd>
+    </div>
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<!-- 可视化操作指南与平台价值抽屉（v46 极简图文视觉版） -->
+<div class="modal-mask" id="guideModal" hidden>
+  <div class="modal-panel guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">VISUAL QUICK START · 15 秒看懂 Euphemia</span>
+        <h2 id="guideModalTitle">出海发布前的「跨文化风控与贸易决策网关」</h2>
+      </div>
+      <button class="modal-close" id="guideModalClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <!-- 顶部动态数据流可视化图 -->
+      <div class="gd-flow-banner" aria-label="工作原理流程图">
+        <div class="gdf-node">
+          <span class="gdf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+          <strong>输入出海物料</strong>
+          <small>文案 · 包装图 · B2B 询盘</small>
+        </div>
+        <svg class="gdf-connector" viewBox="0 0 64 16" aria-hidden="true"><line x1="2" y1="8" x2="54" y2="8" class="gdf-line"/><polyline points="48,3 56,8 48,13" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="gdf-node is-core">
+          <span class="gdf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <strong>双源验真 · 19 条合规闸门</strong>
+          <small>知乎实操 × 海外规范 · 0 幻觉</small>
+        </div>
+        <svg class="gdf-connector" viewBox="0 0 64 16" aria-hidden="true"><line x1="2" y1="8" x2="54" y2="8" class="gdf-line"/><polyline points="48,3 56,8 48,13" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="gdf-node is-out">
+          <span class="gdf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <strong>放行上线 · 实景预览</strong>
+          <small>样机同步 · 单证清单 · 审计单</small>
+        </div>
+      </div>
+
+      <!-- 3 张可点击交互引导卡（Linear / Stripe 级实景启动台） -->
+      <div class="gd-visual-steps">
+        <div class="gdv-card is-interactive" role="button" tabindex="0" data-gd-action="scan">
+          <span class="gdv-launch-ico" aria-hidden="true">↗</span>
+          <div class="gdv-art is-scan">
+            <div class="gdv-mini-flags"><span>JP</span><span>KR</span><span>SEA</span><span>US</span><span>AE</span></div>
+            <div class="gdv-scan-box">
+              <div class="gdv-scan-beam"></div>
+              <span class="gdv-pill is-red">正红忌讳 86%</span>
+              <span class="gdv-pill is-amber">景品法红线</span>
+            </div>
+          </div>
+          <div class="gdv-meta">
+            <span class="gd-snum">01</span>
+            <div><strong>选市场 · 扫文案与包装图</strong><small>5 大市场像素 + 语义同步排雷</small></div>
+          </div>
+        </div>
+
+        <div class="gdv-card is-interactive" role="button" tabindex="0" data-gd-action="mockup">
+          <span class="gdv-launch-ico" aria-hidden="true">↗</span>
+          <div class="gdv-art is-gate">
+            <div class="gdv-gate-track">
+              <span class="gdv-gbadge is-blk">BLOCKED</span>
+              <span class="gdv-garrow">→</span>
+              <span class="gdv-gbadge is-ok">READY 98</span>
+            </div>
+            <div class="gdv-mini-mock">
+              <span class="gdv-mm-bar"></span>
+              <span class="gdv-mm-bar is-short"></span>
+              <span class="gdv-mm-tag">Amazon / KS / B2B 样机实时翻绿</span>
+            </div>
+          </div>
+          <div class="gdv-meta">
+            <span class="gd-snum">02</span>
+            <div><strong>点采纳 · 样机实时翻绿</strong><small>一键改写并预览海外真实落地页</small></div>
+          </div>
+        </div>
+
+        <div class="gdv-card is-interactive" role="button" tabindex="0" data-gd-action="intel">
+          <span class="gdv-launch-ico" aria-hidden="true">↗</span>
+          <div class="gdv-art is-bi">
+            <svg viewBox="0 0 56 56" class="gdv-mini-donut" aria-hidden="true">
+              <circle cx="28" cy="28" r="21" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+              <circle cx="28" cy="28" r="21" fill="none" stroke="#2563EB" stroke-width="6" stroke-dasharray="105 132" stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <text x="28" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">80%</text>
+            </svg>
+            <div class="gdv-mini-bars">
+              <span class="gdv-b1"></span>
+              <span class="gdv-b2"></span>
+              <span class="gdv-b3"></span>
+            </div>
+          </div>
+          <div class="gdv-meta">
+            <span class="gd-snum">03</span>
+            <div><strong>析询盘 · 核认证算锚点</strong><small>B2B 识坑 · 单证清单 · 利润锚点</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gd-cta-bar">
+        <div class="gd-cta-left">
+          <button type="button" class="btn-primary" id="guideTryJpBtn">一键体验：日本红盒实景对比 →</button>
+          <button type="button" class="mini-btn" id="guideTryRfqBtn">体验外贸高危询盘解析 →</button>
+        </div>
+        <button type="button" class="gd-kbd-trigger" id="guideOpenCmdBtn">
+          <kbd class="gd-kbd">⌘K</kbd> / <kbd class="gd-kbd">Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 企业自定义品牌红线规则抽屉（确定性拦截，不可被通用 LLM 取代的核心护城河） -->
+<div class="modal-mask" id="guardrailModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="guardrailModalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">DETERMINISTIC GUARDRAILS · 企业级确定性合规闸门</span>
+        <h2 id="guardrailModalTitle">品牌自定义红线规则库</h2>
+        <p class="modal-sub">通用大模型存在概率漏检；这里配置的企业内部合规红线将在每次校准前 100% 确定性拦截（支持广告法绝对化用词、竞品禁词、法务红线），并同步生效于协同画布与发布门禁。</p>
+      </div>
+      <button class="modal-close" id="guardrailModalClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="gr-add-form">
+        <input type="text" id="grTermInput" class="gr-input" placeholder="禁用词/表达（如：100% waterproof / 世界第一）">
+        <input type="text" id="grFixInput" class="gr-input" placeholder="合规替代表述（如：IP67 water-resistant）">
+        <input type="text" id="grReasonInput" class="gr-input" placeholder="合规原因（如：欧美 FTC 广告法禁止绝对化宣称）">
+        <button type="button" class="mini-btn is-primary" id="grAddBtn">添加红线</button>
+      </div>
+      <div class="gr-list" id="guardrailList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- API / MCP 接入抽屉 -->
+<div class="modal-mask" id="apiModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">Integration</span>
+        <h2 id="apiModalTitle">把 Euphemia 接入你的工作流</h2>
+        <p class="modal-sub">作为出海前的跨文化风控网关，既可被服务端直接调用，也可作为 MCP 工具被其他 Agent 编排。</p>
+      </div>
+      <button class="modal-close" id="apiModalClose" type="button" aria-label="关闭">×</button>
+    </div>
+
+    <div class="modal-tabs" role="tablist">
+      <button class="mtab is-on" data-pane="rest" role="tab" aria-selected="true">REST API</button>
+      <button class="mtab" data-pane="mcp" role="tab" aria-selected="false">MCP Tool Schema</button>
+    </div>
+
+    <div class="modal-body">
+      <section class="mpane is-on" data-pane="rest">
+        <div class="sdk-tabs" id="sdkTabs" role="tablist" aria-label="SDK & CI/CD">
+          <button type="button" class="sdk-tab is-on" data-sdk="curl">cURL</button>
+          <button type="button" class="sdk-tab" data-sdk="node">Node.js</button>
+          <button type="button" class="sdk-tab" data-sdk="python">Python</button>
+          <button type="button" class="sdk-tab" data-sdk="github">GitHub Actions CI Gate</button>
+        </div>
+        <div class="code-head">
+          <span class="label" id="sdkHeadLabel">POST /api/calibrate</span>
+          <div class="code-head-ops">
+            <button class="n-btn is-run" id="runApiPlaygroundBtn" type="button">运行实时测试 ▶</button>
+            <button class="n-btn" id="copyRestBtn" type="button">复制代码</button>
+          </div>
+        </div>
+        <pre class="code-block" id="restCode"></pre>
+        <div class="playground-out" id="playgroundOut" hidden>
+          <div class="pg-bar">
+            <span class="pg-status" id="pgStatus">200 OK</span>
+            <span class="pg-meta" id="pgMeta"></span>
+          </div>
+          <pre class="code-block is-live" id="pgJson"></pre>
+        </div>
+        <p class="modal-note" id="restNote"></p>
+      </section>
+
+      <section class="mpane" data-pane="mcp">
+        <div class="code-head">
+          <span class="label">calibrate_cross_cultural_copy</span>
+          <button class="n-btn" id="copyMcpBtn" type="button">复制 Schema</button>
+        </div>
+        <pre class="code-block" id="mcpCode"></pre>
+        <p class="modal-note">把该 Schema 注册到你的 Agent 运行时后，内容生成类 Agent 可在发布前自动调用 Euphemia 做译审拦截，命中高风险时中断发布流程。</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="./config.js?v=47"></script>
+<script src="./i18n.js?v=93"></script>
+<script src="./data/presets.js?v=134"></script>
+<script src="./data/atlas.js?v=47"></script>
+<script src="./data/rules.js?v=47"></script>
+<script src="./visuals.js?v=99"></script>
+<script src="./intel.js?v=95"></script>
+<script src="./app.js?v=129"></script>
+<script src="./motion.js?v=135"></script></script>
+</body>
+</html>

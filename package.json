@@ -1,0 +1,17 @@
+{
+  "name": "euphemia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Euphemia 欧菲米亚 · 跨文化发布前风控与贸易决策网关",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node --test test/sota.test.mjs",
+    "build:presets": "node scripts/build-presets.mjs"
+  },
+  "dependencies": {}
+}

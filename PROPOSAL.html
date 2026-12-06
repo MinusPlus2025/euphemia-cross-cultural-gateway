@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euphemia 欧菲米亚 · 产品说明计划书（知乎黑客松 S3 赛道 03：AI × 出海）</title>
+<style>
+  :root {
+    --ink: #0B1220;
+    --muted: #475569;
+    --accent: #2563EB;
+    --accent-dark: #1D4ED8;
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --red: #DC2626;
+    --green: #059669;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 20px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .toolbar {
+    max-width: 960px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+  }
+  .toolbar-left { font-size: 13px; font-weight: 600; }
+  .toolbar-left span { color: #7DD3FC; font-weight: 500; margin-left: 8px; }
+  .print-btn {
+    background: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #1D4ED8; }
+
+  .doc {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* 封面页眉 */
+  .cover {
+    background:
+      radial-gradient(560px 260px at 90% 15%, rgba(56, 189, 248, 0.22), transparent 65%),
+      linear-gradient(135deg, #090D16 0%, #0F172A 60%, #172554 100%);
+    color: #FFFFFF;
+    padding: 44px 48px 36px;
+  }
+  .cover-kicker {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7DD3FC;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+  }
+  .cover-sub {
+    margin: 0 0 24px;
+    font-size: 15px;
+    color: #CBD5E1;
+    max-width: 760px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .cm-item span { display: block; font-size: 11px; color: #94A3B8; }
+  .cm-item strong { font-size: 13.5px; color: #F8FAFC; }
+
+  .content { padding: 36px 48px 44px; }
+  section { margin-bottom: 32px; break-inside: avoid; }
+  h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+  }
+  p { margin: 0 0 10px; font-size: 13.5px; color: #334155; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .kpi-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-box .k-num { font-size: 22px; font-weight: 800; color: var(--accent); font-family: ui-monospace, Menlo, monospace; }
+  .kpi-box .k-lbl { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .kpi-box .k-sub { font-size: 11px; color: var(--muted); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin: 12px 0;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #F8FAFC;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #EFF6FF;
+    color: #1D4ED8;
+  }
+  .tag.ok { background: #DCFCE7; color: #166534; }
+  .tag.risk { background: #FEE2E2; color: #B91C1C; }
+
+  .scene-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .scene-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #FAFBFD;
+  }
+  .scene-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: #0F172A;
+  }
+  .scene-pair img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  .scene-cap { padding: 10px 12px; }
+  .scene-cap strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+  .scene-cap span { font-size: 11.5px; color: var(--muted); }
+
+  .arch-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .af-step {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-top: 3px solid #2563EB;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .af-step strong { display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 4px; }
+  .af-step span { font-size: 11.5px; color: var(--muted); line-height: 1.5; display: block; }
+
+  .callout {
+    background: #EFF6FF;
+    border-left: 4px solid #2563EB;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #1E3A8A;
+    margin: 12px 0;
+  }
+  .links-box {
+    background: #F8FAFC;
+    border: 1px dashed #94A3B8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+  }
+  .links-box div { margin-bottom: 4px; }
+  .foot-note {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    body { background: #FFFFFF; padding: 0; }
+    .toolbar { display: none !important; }
+    .doc { border: none; box-shadow: none; border-radius: 0; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .kpi-box, th, .tag, .callout, .af-step { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-left">Euphemia 欧菲米亚 · 官方参赛计划书排版版 <span>知乎黑客松 S3 · 赛道 03（AI × 出海）</span></div>
+  <button class="print-btn" onclick="window.print()">打印 / 另存为 PDF 计划书</button>
+</div>
+
+<article class="doc">
+  <header class="cover">
+    <div class="cover-kicker">ZHIHU HACKATHON S3 · 赛道 03：社区 × 跨文化创新（AI × 出海）</div>
+    <h1>Euphemia 欧菲米亚<br>面向出海企业的跨文化风控与贸易决策网关</h1>
+    <p class="cover-sub">
+      不是又一个“AI 翻译工具”，而是依托知乎跨地域一线出海社区沉淀 × 海外权威公开规范，在产品包装、众筹详情、B2B 外贸询盘与合规认证发布前，把「中方直觉 → 海外实际读法」的认知视差显式化、可审计、可拦截的商业级 SaaS 平台。
+    </p>
+    <div class="cover-meta">
+      <div class="cm-item"><span>目标赛道</span><strong>03 · AI × 出海</strong></div>
+      <div class="cm-item"><span>覆盖核心市场</span><strong>日 / 韩 / 东南亚 / 欧美 / 中东</strong></div>
+      <div class="cm-item"><span>核心架构</span><strong>零依赖 Node 全栈 · 双源强校验</strong></div>
+      <div class="cm-item"><span>交互国际化</span><strong>6 语界面（含阿拉伯语原生 RTL）</strong></div>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- 01 核心痛点与场景价值 -->
+    <section>
+      <h2><span class="sec-num">01</span>核心创作思路、真实痛点与 AI 场景价值（对标 40% 评审权重）</h2>
+      <p>
+        大湾区聚集了全国最密集的跨境电商、3C 硬件品牌与外贸工厂。出海翻车极少死在“英文语法错误”，而往往死在<strong>隐性跨文化认知视差与贸易合规红线</strong>：日本市场把“喜庆正红礼盒”读成凶相与火、韩国定制卡片红字写姓名引发退货、马来西亚食品包装印写实狗爪印触发清真抵制、欧美 Kickstarter 标 $29 超低价被判定骗局、中东大片复用酒杯与左手呈递被媒体直接拒审、外贸业务员未识别 OA 90 天 / 私账代理费而遭遇贸易欺诈。
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="k-num">5 大</div><div class="k-lbl">核心出海市场</div><div class="k-sub">日 · 韩 · 东南亚 · 欧美 · 中东</div></div>
+        <div class="kpi-box"><div class="k-num">19 条</div><div class="k-lbl">确定性法规与禁忌规则</div><div class="k-sub">景品法 · 表示广告法 · FTC · 清真</div></div>
+        <div class="kpi-box"><div class="k-num">0 幻觉</div><div class="k-lbl">URL 白名单强验真</div><div class="k-sub">知乎 × 海外双源可逐条溯源</div></div>
+        <div class="kpi-box"><div class="k-num">3 模块</div><div class="k-lbl">B2C + B2B 全链路闭环</div><div class="k-sub">语境校准 · 盲区图谱 · 单证情报</div></div>
+      </div>
+      <div class="callout">
+        <strong>与知乎社区生态的深度双向契合：</strong>海外官方文档只写硬性条文，真正帮中国企业少交百万学费的隐性踩坑经验沉淀在<strong>知乎跨地域出海答主</strong>的真实复盘中。Euphemia 构建了<strong>「消费知乎一线实操经验 → AI 发布前风控拦截 → 自动生成带精准话题标签（#品牌出海 #日本市场 #外贸实战 等）的避坑复盘/知识缺口提问帖反哺知乎社区」</strong>的正向闭环，并接入可选知乎 OAuth 2.0 账号体系。
+      </div>
+    </section>
+
+    <!-- 02 赛道 03 全向对齐 -->
+    <section>
+      <h2><span class="sec-num">02</span>赛道 03（AI × 出海）6 大官方方向 100% 覆盖对照</h2>
+      <table>
+        <thead>
+          <tr><th style="width:36%">官方赛道方向</th><th style="width:12%">覆盖度</th><th>Euphemia 对应落地能力</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. 外贸询盘解析、客商沟通辅助、贸易风险识别</td><td><span class="tag ok">100% 落地</span></td><td>Tab 3 <strong>B2B 外贸询盘结构化解析器（RFQ Parser）</strong>识别 FOB/CIF/DDP、L/C·OA·私账欺诈与强制认证，一键联动 Tab 1 <code>b2b_inquiry</code> 通道生成合规回盘。</td></tr>
+          <tr><td>2. 跨境贸易资料梳理、单证辅助、市场情报挖掘</td><td><span class="tag ok">100% 落地</span></td><td>Tab 3 <strong>5 国强制认证单证环形就绪图</strong>（PSE/KC/JAKIM/CE/SABER）、<strong>6 枢纽实时商务/主麻日作息</strong>与<strong>5 色成本毛利定价锚点试算器</strong>，支持一键导出团队合规待办单（Markdown）。</td></tr>
+          <tr><td>3. 出海内容本地化、跨文化理解与适配 AI 工具</td><td><span class="tag ok">核心主轴</span></td><td>Tab 1 跨文化语境校准引擎 + <strong>HTML5 Canvas 包装图像素级色彩实测</strong> + <strong>企业自定义确定性品牌红线闸门</strong> + 协作红绿修订画布（Track Changes）。</td></tr>
+          <tr><td>4. 出海用户洞察、跨境内容生产与分发辅助</td><td><span class="tag ok">100% 落地</span></td><td>本土买家第一人称反应模拟（当地母语 + 中文）+ 6 维盲区雷达 + <strong>4 场景海外真实触点样机实时预览</strong>（Amazon / Kickstarter / B2B 邮件 / TikTok·IG 广告）。</td></tr>
+          <tr><td>5. 适配粤港澳双城生活、跨境协同工作</td><td><span class="tag ok">100% 落地</span></td><td>支持 <strong>简 / 繁（香港）/ 英 / 日 / 韩 / 阿拉伯语（原生 RTL）</strong> 6 语切换、明暗双主题、大湾区深圳/香港出海枢纽坐标、按设计/运营/法务角色分派改动。</td></tr>
+          <tr><td>6. 面向海外市场的多语种知识内容创作、传播</td><td><span class="tag ok">100% 落地</span></td><td>Tab 2 <strong>文化盲区图谱</strong>（流动航线风控雷达 + 零横滑 5×5 热力矩阵 + 8 条可溯源实证）+ 一键生成知乎社区复盘与定向提问草稿。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 03 创新度与不可替代护城河 -->
+    <section>
+      <h2><span class="sec-num">03</span>创新路径与防通用大模型替代护城河（对标 25% 创新度权重）</h2>
+      <p>通用对话大模型存在<strong>概率漏检、编造来源链接、无法进入企业 CI/CD 发布流水线、缺乏可视化像素与样机验证</strong>四大致命局限。Euphemia 通过以下 5 项创新机制建立真实壁垒：</p>
+      <div class="scene-grid">
+        <div class="scene-card">
+          <div class="scene-pair">
+            <img src="./public/assets/scenes/jp-before.jpg" alt="日本正红礼盒校准前">
+            <img src="./public/assets/scenes/jp-after.jpg" alt="日本黑金和纸礼盒校准后">
+          </div>
+          <div class="scene-cap">
+            <strong>实景对比 01 · 日本市场（正红礼盒 → 黑金和纸）</strong>
+            <span>结合 HTML5 Canvas 真实像素色值采样，拦截高饱和正红视觉与《景品表示法》最上级宣称。</span>
+          </div>
+        </div>
+        <div class="scene-card">
+          <div class="scene-pair">
+            <img src="./public/assets/scenes/mena-before.jpg" alt="中东迪拜香氛广告校准前">
+            <img src="./public/assets/scenes/mena-after.jpg" alt="中东迪拜香氛广告校准后">
+          </div>
+          <div class="scene-cap">
+            <strong>实景对比 02 · 中东迪拜（酒杯左手 → 右手几何灯笼）</strong>
+            <span>精准识别酒精、圣诞符号与左手持物红线；平台本身支持阿拉伯语 <code>dir="rtl"</code> 原生镜像排版。</span>
+          </div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:26%">护城河机制</th><th>为什么无法被通用 ChatGPT / DeepSeek 对话框替代</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 双源并行 + URL 白名单强校验</strong></td><td>服务端并发调用 <code>zhihu_search</code> × <code>global_search</code>（单路 6s 硬超时），所有引用 URL 必须命中本次检索白名单，自动过滤幻觉链接并输出 <code>meta.audit</code> 审计统计。</td></tr>
+          <tr><td><strong>2. 100% 确定性企业品牌红线</strong></td><td>支持企业法务/品牌自定义禁词与替换词，在 AI 诊断前执行 100% 确定性硬拦截，杜绝大模型概率漏检。</td></tr>
+          <tr><td><strong>3. 包装图像素实测 + 实景样机联动</strong></td><td>Canvas 真实提取包装/海报主色占比；采纳文案修正后，Amazon / Kickstarter / B2B 邮件 / 社媒广告样机实时变绿同步。</td></tr>
+          <tr><td><strong>4. REST API + MCP Agent 网关</strong></td><td>提供标准 <code>POST /api/calibrate</code> 与 <code>GET /api/mcp/schema</code>（<code>calibrate_cross_cultural_copy</code>）及内置实时调试台，可直接嵌入出海内容生成 Agent 与发布流水线做自动门禁（Release Gate）。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 04 整体技术实现与可靠性 -->
+    <section>
+      <h2><span class="sec-num">04</span>整体技术架构与工程完成度（对标 25% 完成度 + 10% 体验权重）</h2>
+      <div class="arch-flow">
+        <div class="af-step"><strong>1. 零依赖全栈引擎</strong><span>纯 Node.js 标准库服务端 + 原生前端模块，0 第三方运行时依赖，100% 适配知乎 AI Works 一键部署，响应头具备企业级安全防护。</span></div>
+        <div class="af-step"><strong>2. 知乎开放能力编排</strong><span>接入知乎搜索 + 全网搜索双源并行（含 LRU 缓存与单 IP 限流保护额度），可选接入黑客松知乎 OAuth 2.0（<code>authorization_code</code> + 无损 <code>int64 uid</code> + <code>HttpOnly</code> 会话）。</span></div>
+        <div class="af-step"><strong>3. 四级优雅降级</strong><span>支持 <code>live</code> → <code>live_partial</code> → <code>evidence_only</code> → <code>degraded_rules</code>（19 条本地合规规则）四级平滑降级，任一上游波动绝不白屏报错。</span></div>
+        <div class="af-step"><strong>4. 商业级体验细节</strong><span>亮/暗双主题、6 语含 RTL、三档字号缩放、信息密度切换、<code>⌘K</code> 全局命令面板、草稿防丢、PDF 唯一审计编号、桌面与 390px 手机端零溢出。</span></div>
+      </div>
+    </section>
+
+    <!-- 05 商业化盈利模型与审计级演进路线 -->
+    <section>
+      <h2><span class="sec-num">05</span>商业化盈利模型、单位经济效益与审计级演进路线</h2>
+      <table>
+        <thead>
+          <tr><th style="width:22%">商业分层</th><th style="width:18%">定价与目标客群</th><th style="width:35%">核心付费交付能力</th><th>留存与毛利结构</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Free · PLG 试用</strong></td><td>免费 / 个人卖家与出海运营</td><td>免登即用工作台、4 实景案例、每日限次双源校验与 B2B 询盘初筛</td><td>零门槛获客漏斗 + 知乎社区口碑裂变</td></tr>
+          <tr><td><strong>Team · 团队订阅</strong></td><td>¥1,999 / 月 · 跨境品牌与外贸团队</td><td>云端共享企业品牌红线库、多角色（设计/运营/法务）审批流、批量包装扫图与审计留痕</td><td>靠确定性规则+LRU 缓存拦截 60%+ 高频调用，<strong>毛利率 80%+</strong></td></tr>
+          <tr><td><strong>Enterprise · 网关版</strong></td><td>¥8万–30万 / 年 · 大卖与出海平台</td><td>私有化/高并发 REST API & MCP 门禁接入 ERP/PIM、SLA 保障、定制国别法规库与 SGS/TÜV 认证对接分润</td><td>嵌入发布 CI/CD 流水线，极高替换成本与净留存（NRR &gt; 120%）</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>审计与数据安全标准（对标 SOC2 / GDPR）：</strong>① <strong>Zero Data Retention</strong>：服务端日志仅记录错误码与耗时，绝不落盘原始商业方案与外贸底价，不用于模型训练；② <strong>全链路可审计</strong>：每份 PDF 评审单附唯一哈希审计编号与双源白名单 URL；③ <strong>三阶段演进</strong>：赛后 30 天先在 10 家大湾区跨境大卖验证真实拦截 ROI → 迁至 PostgreSQL/Redis 多租户 RBAC 架构 → 联合知乎出海创作者共建持续复利的全球法规与判例知识库。
+      </div>
+    </section>
+
+    <!-- 06 交付信息与合规授权声明 -->
+    <section>
+      <h2><span class="sec-num">06</span>项目体验入口与合规授权声明</h2>
+      <div class="links-box">
+        <div><strong>公网体验链接（AI Works 正式版）：</strong><a href="https://hpejtbfs4mg8.aiworks.site/" target="_blank">https://hpejtbfs4mg8.aiworks.site/</a>（知乎项目页：<a href="https://www.zhihu.com/project/detail/241005" target="_blank">https://www.zhihu.com/project/detail/241005</a>）</div>
+        <div><strong>开源代码仓库（GitHub / Gitee）：</strong>【请替换为公开仓库 URL（零密钥泄露，含完整 README 与 .env.example）】</div>
+        <div><strong>90 秒项目演示视频链接：</strong>【请替换为公开播放链接】</div>
+        <div><strong>账号说明：</strong>免登录即可零门槛完整体验全部三大模块核心功能；顶栏支持可选知乎 OAuth 2.0 授权登录，不收集或暴露任何真实用户隐私数据。</div>
+      </div>
+      <p style="margin-top:12px">
+        <strong>后续商业化落地设想：</strong>当前公开工作台采用 PLG 免登试用形态；企业商业版将对接云端多租户词库、企业 SSO 与飞书/钉钉审批流，按 API / MCP 调用量与企业合规座席订阅收费，并联合知乎出海创作者生态共建持续更新的全球合规盲区知识库。
+      </p>
+      <div class="foot-note">
+        <strong>第三方素材、数据与合规边界声明：</strong>本项目内全部 8 张场景实拍对比图及全球贸易航线底图均为团队原创 AI 生成素材；全部图标与国家旗帜为手写矢量 SVG；检索引用均保留原始作者与公开出处 URL，未篡改或盗用第三方版权。本平台输出用于出海发布前跨文化与合规初筛及团队对齐，最终清关单证、电气/医疗安规认证与目标国法务裁定请以当地持证检测机构与执业律师为准。
+      </div>
+    </section>
+  </div>
+</article>
+
+</body>
+</html>

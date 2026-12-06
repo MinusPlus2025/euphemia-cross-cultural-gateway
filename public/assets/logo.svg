@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#FFFFFF"/>
+  <!-- Pure single-color Royal Cobalt #1D4ED8 architectural E -->
+  <path d="M5 5.5H27L24.2 10.1H5V5.5Z" fill="#1D4ED8"/>
+  <path d="M5 13.7H21.8L19.0 18.3H5V13.7Z" fill="#1D4ED8"/>
+  <path d="M5 21.9H27V26.5H5V21.9Z" fill="#1D4ED8"/>
+</svg>
