@@ -16,10 +16,50 @@ export const SESSION_COOKIE = 'eu_zhihu_sid';
 const STATE_TTL_MS = 10 * 60 * 1000;
 const MAX_SESSIONS = 1000;
 
-/** 内存会话存储（单进程零依赖部署；过期自动清理） */
+/** 内存会话存储（本地兜底）+ 无状态 HMAC-SHA256 签名 Cookie（适配 CloudBase 多实例无状态云函数） */
 const sessions = new Map();
-/** 短期授权 state 校验表（兼容平台未来回传 state） */
+/** 短期授权 state 校验表（本地兜底） */
 const pendingStates = new Map();
+
+function getSigningSecret() {
+  return config.zhihuOAuth.appKey || 'euphemia-local-fallback';
+}
+
+function hmacSign(payload) {
+  return crypto.createHmac('sha256', getSigningSecret()).update(payload).digest('base64url');
+}
+
+function safeEqual(a, b) {
+  const ba = Buffer.from(String(a || ''));
+  const bb = Buffer.from(String(b || ''));
+  return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
+
+function createSignedState() {
+  const body = `${Date.now().toString(36)}.${crypto.randomBytes(10).toString('hex')}`;
+  return `${body}.${hmacSign(`st:${body}`)}`;
+}
+
+function createSignedSessionToken(user, expiresAt) {
+  const payload = Buffer.from(JSON.stringify({ u: user, exp: expiresAt }), 'utf8').toString('base64url');
+  const sig = hmacSign(`sid:${payload}`);
+  return `v1.${payload}.${sig}`;
+}
+
+function parseSignedSessionToken(token) {
+  if (typeof token !== 'string' || !token.startsWith('v1.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [, payload, sig] = parts;
+  if (!safeEqual(sig, hmacSign(`sid:${payload}`))) return null;
+  try {
+    const obj = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!obj || !obj.u || !obj.exp || obj.exp <= Date.now()) return null;
+    return { user: obj.u, expiresAt: obj.exp };
+  } catch {
+    return null;
+  }
+}
 
 export function isOAuthConfigured() {
   return Boolean(config.zhihuOAuth.appId && config.zhihuOAuth.appKey);
@@ -68,7 +108,7 @@ function pruneExpired() {
 export function buildAuthorizeUrl(req) {
   pruneExpired();
   const redirectUri = resolveRedirectUri(req);
-  const state = crypto.randomBytes(16).toString('hex');
+  const state = createSignedState();
   pendingStates.set(state, Date.now() + STATE_TTL_MS);
 
   const u = new URL(config.zhihuOAuth.authorizeUrl);
@@ -86,8 +126,21 @@ export function buildAuthorizeUrl(req) {
 export function verifyOptionalState(state) {
   if (!state) return true;
   const exp = pendingStates.get(state);
-  pendingStates.delete(state);
-  return Boolean(exp && exp > Date.now());
+  if (exp) {
+    pendingStates.delete(state);
+    return exp > Date.now();
+  }
+  // 跨无状态云函数实例验签
+  const parts = String(state).split('.');
+  if (parts.length === 3) {
+    const [ts36, nonce, sig] = parts;
+    const body = `${ts36}.${nonce}`;
+    const ts = parseInt(ts36, 36);
+    if (Number.isFinite(ts) && Date.now() - ts <= STATE_TTL_MS && safeEqual(sig, hmacSign(`st:${body}`))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** 无损提取 int64 uid，避免 JSON.parse 丢失最后几位精度 */
@@ -166,13 +219,14 @@ export async function exchangeCodeForSession(code, redirectUri) {
     if (oldestKey) sessions.delete(oldestKey);
   }
 
-  const sid = crypto.randomBytes(24).toString('hex');
   const ttlMs = Math.min(expiresInSec * 1000, config.zhihuOAuth.sessionTtlMs);
+  const expiresAt = Date.now() + ttlMs;
+  const sid = createSignedSessionToken(user, expiresAt);
   sessions.set(sid, {
     accessToken,
     user,
     createdAt: Date.now(),
-    expiresAt: Date.now() + ttlMs,
+    expiresAt,
   });
 
   return { sid, user, maxAgeSec: Math.max(60, Math.floor(ttlMs / 1000)) };
@@ -184,11 +238,16 @@ export function getSessionFromRequest(req) {
   const sid = cookies[SESSION_COOKIE];
   if (!sid) return null;
   const session = sessions.get(sid);
-  if (!session || session.expiresAt <= Date.now()) {
-    sessions.delete(sid);
-    return null;
+  if (session && session.expiresAt > Date.now()) {
+    return { sid, user: session.user, expiresAt: session.expiresAt };
   }
-  return { sid, user: session.user, expiresAt: session.expiresAt };
+  if (session) sessions.delete(sid);
+  // 跨无状态云函数实例自动验签恢复公开用户态（绝不含 access_token）
+  const stateless = parseSignedSessionToken(sid);
+  if (stateless) {
+    return { sid, user: stateless.user, expiresAt: stateless.expiresAt };
+  }
+  return null;
 }
 
 export function destroySessionFromRequest(req) {
