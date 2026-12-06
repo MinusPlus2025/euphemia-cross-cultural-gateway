@@ -1,7 +1,10 @@
 # Euphemia 欧菲米亚 · 产品说明计划书
 
 **参赛赛道**：知乎黑客松 S3 · 湾区共创季｜赛道三（AI × 出海 / 跨文化创新）  
-**一句话定位**：面向中国出海品牌的跨文化发布前风控网关（Cross-Cultural Release Gateway），把「中文直觉 → 海外实际读法」的认知视差可视化、可溯源、可一键校准。
+**一句话定位**：面向中国出海品牌的跨文化发布前风控网关（Cross-Cultural Release Gateway），把「中文直觉 → 海外实际读法」的认知视差可视化、可溯源、可一键校准。  
+**公网体验地址（AI Works 正式版）**：https://hpejtbfs4mg8.aiworks.site/ （知乎项目页：https://www.zhihu.com/project/detail/241005 ）  
+**90 秒 2K 高清演示视频**：https://www.bilibili.com/video/BV19SC3zSEox/  
+**GitHub 开源代码仓库**：https://github.com/MinusPlus2025/euphemia-cross-cultural-gateway
 
 ---
 
