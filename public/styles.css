@@ -10774,47 +10774,79 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
     font-size: 12px !important;
   }
 
-  /* Step 01：5 大市场紧凑均衡排列，字号与整页芯片统一为 13px */
+  /* Step 01：单行 5 等分卡片式国旗选择器（无灰底盒、国旗居上+文字居下、对称精致） */
   #marketGroup.market-cards {
-    display: flex !important;
-    flex-wrap: wrap !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 6px !important;
-    padding: 6px !important;
-    border-radius: 12px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
   }
   #marketGroup.has-slide-rail .eu-slide-active,
   #marketGroup.has-slide-rail .eu-slide-hover {
     display: none !important;
   }
   #marketGroup.market-cards .market-card {
-    flex: 1 1 calc(33.33% - 6px) !important;
-    min-width: 90px !important;
-    min-height: 38px !important;
-    padding: 8px 10px !important;
-    border-radius: 9px !important;
-    gap: 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
     justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    padding: 8px 4px !important;
+    border-radius: 11px !important;
+    gap: 6px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+    transition: all 0.16s ease !important;
+  }
+  [data-theme="dark"] #marketGroup.market-cards .market-card {
+    background: rgba(30, 41, 59, 0.72) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
   }
   #marketGroup.market-cards .market-card.is-on {
-    background: #2563EB !important;
-    color: #FFFFFF !important;
-    border-color: #2563EB !important;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24) !important;
+    background: #EFF6FF !important;
+    border: 1.5px solid #2563EB !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14) !important;
   }
-  #marketGroup.market-cards .market-card.is-on .mc-name {
-    color: #FFFFFF !important;
+  [data-theme="dark"] #marketGroup.market-cards .market-card.is-on {
+    background: rgba(37, 99, 235, 0.22) !important;
+    border-color: #60A5FA !important;
   }
   #marketGroup.market-cards .mc-flag-svg {
-    width: 18px !important;
-    height: 12.5px !important;
-    border-radius: 2px !important;
+    width: 22px !important;
+    height: 15px !important;
+    border-radius: 3px !important;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08) !important;
     flex-shrink: 0 !important;
   }
+  #marketGroup.market-cards .mc-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-width: 0 !important;
+  }
   #marketGroup.market-cards .mc-name {
-    font-size: 13px !important;
+    font-size: 12.5px !important;
     font-weight: 600 !important;
+    line-height: 1.2 !important;
     letter-spacing: 0 !important;
+    color: #334155 !important;
     white-space: nowrap !important;
+  }
+  [data-theme="dark"] #marketGroup.market-cards .mc-name {
+    color: #CBD5E1 !important;
+  }
+  #marketGroup.market-cards .market-card.is-on .mc-name {
+    color: #1D4ED8 !important;
+    font-weight: 700 !important;
+  }
+  [data-theme="dark"] #marketGroup.market-cards .market-card.is-on .mc-name {
+    color: #93C5FD !important;
   }
 
   /* Step 02：标题与工具条分层，彻底消除右侧文字竖排挤压 */
@@ -10940,7 +10972,10 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
     padding: 10px 12px !important;
   }
 
-  /* 手机端底部页脚（全部 3 个 Tab 统一）：三层级清晰视觉结构 */
+  /* 手机端底部页脚（全部 3 个 Tab 统一）：三行清晰分层结构
+     Row 1: 使用指南 · 关于 Euphemia · API / MCP
+     Row 2: 覆盖日本 · 韩国 · 东南亚 · 欧美 · 中东五大出海市场
+     Row 3: 当前页面专属说明 */
   .platform-footer {
     flex-direction: column !important;
     align-items: flex-start !important;
@@ -10969,30 +11004,68 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
   }
   .platform-footer .pf-right {
     display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 8px 10px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
     width: 100% !important;
   }
-  .platform-footer .pf-right .pf-link-btn {
+  .platform-footer .pf-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .platform-footer .pf-links .pf-link-btn {
     font-size: 12.5px !important;
     padding: 2px 0 !important;
   }
-  .platform-footer .pf-right .pf-sep:last-of-type {
-    display: none !important;
-  }
-  .platform-footer .pf-right .hint {
-    flex-basis: 100% !important;
+  .platform-footer .pf-markets {
     display: block !important;
-    margin-top: 4px !important;
+    width: 100% !important;
     padding-top: 10px !important;
     border-top: 1px solid #E5E7EB !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.55 !important;
+    color: #475569 !important;
+  }
+  .platform-footer .pf-page-note {
+    display: block !important;
+    width: 100% !important;
     font-size: 11.5px !important;
-    line-height: 1.65 !important;
+    line-height: 1.55 !important;
     color: #64748B !important;
   }
-  [data-theme="dark"] .platform-footer .pf-right .hint {
+  [data-theme="dark"] .platform-footer .pf-markets {
     border-top-color: rgba(255, 255, 255, 0.08) !important;
+    color: #CBD5E1 !important;
+  }
+  [data-theme="dark"] .platform-footer .pf-page-note {
     color: #94A3B8 !important;
+  }
+}
+
+/* 桌面端底部页脚右侧三段结构紧凑排布 */
+@media (min-width: 681px) {
+  .platform-footer .pf-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    text-align: right;
+  }
+  .platform-footer .pf-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .platform-footer .pf-markets {
+    font-size: 11.5px;
+    color: #64748B;
+  }
+  .platform-footer .pf-page-note {
+    font-size: 11.5px;
+    color: #94A3B8;
   }
 }
