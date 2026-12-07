@@ -10610,7 +10610,7 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
   color: #93C5FD !important;
 }
 
-/* ─── AI Works 窄屏 iframe（700px–1040px）单行顶栏精准适配：零换行、零遮挡首屏 ─── */
+/* ─── AI Works 窄屏 iframe（681px–1080px）单行顶栏精准适配：零换行、登录恒居最右侧 ─── */
 @media (max-width: 1080px) {
   .topbar {
     height: auto !important;
@@ -10628,9 +10628,11 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
     padding: 0 14px !important;
     gap: 10px !important;
     flex-wrap: nowrap !important;
+    justify-content: space-between !important;
     overflow: hidden !important;
   }
   .brand {
+    order: 1 !important;
     gap: 8px !important;
     flex-shrink: 0 !important;
   }
@@ -10639,6 +10641,7 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
   .engine-pill,
   .guardrail-entry,
   #guideEntryBtn,
+  #prefsEntryBtn,
   #aboutEntryBtn,
   #themeToggleBtn {
     display: none !important;
@@ -10647,6 +10650,8 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
     font-size: 16px !important;
   }
   .topbar .tabs {
+    order: 2 !important;
+    width: auto !important;
     gap: 12px !important;
     margin: 0 auto !important;
     flex-shrink: 0 !important;
@@ -10657,10 +10662,16 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
     white-space: nowrap !important;
   }
   .topbar-actions {
+    order: 3 !important;
+    width: auto !important;
+    margin-left: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
     gap: 6px !important;
     flex-shrink: 0 !important;
   }
-  .lang-select-wrap {
+  .topbar-actions .lang-select-wrap {
+    order: 1 !important;
     padding: 0 6px !important;
     height: 30px !important;
   }
@@ -10669,10 +10680,17 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
   }
   #apiEntryBtn,
   .api-entry {
+    order: 2 !important;
     font-size: 12px !important;
     padding: 0 8px !important;
     height: 30px !important;
     white-space: nowrap !important;
+  }
+  #authSlot,
+  .auth-slot {
+    order: 99 !important;
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
   }
   #zhihuLoginBtn,
   .zhihu-login-btn {
@@ -10682,18 +10700,100 @@ header.topbar .topbar-actions #prefsEntryBtn:hover {
     white-space: nowrap !important;
   }
 }
+
+/* ─── 手机端（≤680px）两行精致顶栏 + 三层级页脚排版 ─── */
 @media (max-width: 680px) {
   .topbar-inner {
     height: auto !important;
+    min-height: 0 !important;
     flex-wrap: wrap !important;
-    padding: 8px 12px !important;
-    gap: 6px 10px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 14px 8px !important;
+    gap: 8px 10px !important;
+    overflow: visible !important;
+  }
+  .brand {
+    order: 1 !important;
+  }
+  .topbar-actions {
+    order: 2 !important;
+    width: auto !important;
+    margin-left: auto !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+  /* 手机端顶栏隐藏 API/MCP（底部页脚已有入口），确保「简体中文 + 知乎登录」稳居首行最右侧 */
+  #apiEntryBtn,
+  .api-entry {
+    display: none !important;
   }
   .topbar .tabs {
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-    border-top: 1px solid #F1F5F9;
-    padding-top: 6px;
+    order: 3 !important;
+    width: 100% !important;
+    margin: 2px 0 0 !important;
+    gap: 18px !important;
+    justify-content: flex-start !important;
+    border-top: 1px solid #F1F5F9 !important;
+    padding-top: 8px !important;
+  }
+  [data-theme="dark"] .topbar .tabs {
+    border-top-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* 手机端底部页脚：三层级清晰视觉结构（品牌定调 → 功能入口 → 市场覆盖声明） */
+  .platform-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-top: 32px !important;
+    padding: 20px 2px 56px !important;
+  }
+  .platform-footer .pf-left {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+  .platform-footer .pf-left .pf-brand {
+    font-size: 14.5px !important;
+    line-height: 1.3 !important;
+  }
+  .platform-footer .pf-left .pf-sep {
+    display: none !important;
+  }
+  .platform-footer .pf-left > span:last-child {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    color: #64748B !important;
+  }
+  .platform-footer .pf-right {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 10px !important;
+    width: 100% !important;
+  }
+  .platform-footer .pf-right .pf-link-btn {
+    font-size: 12.5px !important;
+    padding: 2px 0 !important;
+  }
+  .platform-footer .pf-right .pf-sep:last-of-type {
+    display: none !important;
+  }
+  .platform-footer .pf-right .hint {
+    flex-basis: 100% !important;
+    display: block !important;
+    margin-top: 4px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #E5E7EB !important;
+    font-size: 11.5px !important;
+    line-height: 1.65 !important;
+    color: #64748B !important;
+  }
+  [data-theme="dark"] .platform-footer .pf-right .hint {
+    border-top-color: rgba(255, 255, 255, 0.08) !important;
+    color: #94A3B8 !important;
   }
 }
