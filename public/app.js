@@ -2462,7 +2462,8 @@ async function initAuth() {
     state.authUser = data.authenticated ? data.user : null;
     renderAuthSlot(data);
   } catch {
-    renderAuthSlot({ configured: false, authenticated: false, user: null });
+    // 网络抖动或云函数冷启动时绝不误判为未配置；直接交由服务端 /api/auth/zhihu/login 判定跳转
+    renderAuthSlot({ configured: true, authenticated: false, user: null });
   }
 }
 
